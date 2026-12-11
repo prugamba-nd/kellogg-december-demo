@@ -1,0 +1,13 @@
+/* NDT4 REVIEW R001: retained Drupal integration; Web Team review pending.
+ * Rationale and validation limits: NDT4-REVIEW.md at the repository root. */
+/* Site hooks reference the live NDT4 tokens; never shadow upstream defaults. */
+@layer site {
+  :root {
+    --kellogg-accent: var(--brand-gold);
+    --kellogg-accent-text: var(--brand-gold-dark);
+    --kellogg-surface-muted: var(--sky-blue-light);
+    --kellogg-surface-warm: var(--warm-white);
+    --kellogg-max-measure: 70ch;
+    --kellogg-section-gap: var(--section-margin);
+  }
+}

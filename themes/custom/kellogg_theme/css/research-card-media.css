@@ -1,0 +1,12 @@
+/* R149: Keep the program and spotlight photos compact within their cards. */
+@layer site {
+  .research-card-media .card-listing .card-image img,
+  .research-card-media .home-news .card-image img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    max-block-size: 240px;
+    object-fit: cover;
+  }
+}

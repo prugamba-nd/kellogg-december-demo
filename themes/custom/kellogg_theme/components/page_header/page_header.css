@@ -1,0 +1,7 @@
+/* NDT4 REVIEW R003: unverified local override; necessity and pattern source
+ * pending. See NDT4-REVIEW.md at the repository root before reuse or changes. */
+/* Page Header — NDT4 .page-header layouts. One page header per page (NDT4 rule). */
+@layer site {
+  .page-lede { max-width: var(--kellogg-max-measure); text-wrap: pretty; }
+  .page-header.article-header .breadcrumbs { margin-block-end: 1rem; }
+}

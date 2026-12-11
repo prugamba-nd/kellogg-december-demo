@@ -1,0 +1,35 @@
+/* R096: User-requested Kellogg texture. Native NDT4 supplies color and layout.
+ * The second selector continues the pattern over the native full-bleed backing.
+ * Both selectors require warm white; other backgrounds never receive texture. */
+@layer site {
+  .kellogg-opportunities-next-step.bg--warm-white,
+  .kellogg-opportunities-next-step.bg--warm-white.bg--full-bleed::before {
+    background-image: url('../images/opportunities/offwhite-pattern.svg');
+    background-repeat: repeat;
+    background-size: 144px 94.5px;
+  }
+}
+
+
+/* R114: CUSTOM EXCEPTION: scoped square Featured Card previews; not an NDT4
+ * variant. Keep native surfaces, gradient, type and interaction styling.
+ * The min-content floor lets enlarged/long text grow instead of being clipped. */
+@layer site {
+  .kellogg-opportunity-previews .card--featured {
+    aspect-ratio: 1 / 1;
+    min-height: min-content;
+    grid-template-rows: [card-start] minmax(min-content, 1fr) [card-end];
+  }
+
+  .kellogg-opportunity-previews .card--featured .card-image {
+    position: absolute;
+    inset: 0;
+    align-self: stretch;
+  }
+
+  .kellogg-opportunity-previews .card--featured .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

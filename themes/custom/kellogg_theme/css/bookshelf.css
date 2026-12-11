@@ -1,0 +1,16 @@
+/* R152: Bookshelf cards read as one compact citation (title, authors, publisher and
+   year). NDT4 draws a rule and a 1rem gap above every non-empty .card-summary, which
+   suits a single summary but not three short lines. Scoped to the bookshelf only. */
+@layer site {
+  .bookshelf .card .card-summary:not(:empty) {
+    border-top: none;
+    margin-block: 0.25rem 0;
+    padding-block-start: 0;
+  }
+  .bookshelf .card .card-title {
+    margin-block-end: 0.5rem;
+  }
+  .bookshelf hr {
+    margin-block: 3rem;
+  }
+}

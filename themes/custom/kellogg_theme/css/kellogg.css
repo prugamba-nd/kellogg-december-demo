@@ -1,0 +1,53 @@
+/* NDT4 REVIEW R001: retained Drupal integration; Web Team review pending.
+ * Rationale and validation limits: NDT4-REVIEW.md at the repository root. */
+/* Drupal integration and scoped, documented NDT4 composition extensions. */
+@layer site {
+  /* Drupal field wrappers are absent from the official long-form examples. */
+  .page-primary.article-content > p,
+  .page-primary .field--type-text-with-summary > p {
+    max-width: var(--kellogg-max-measure);
+  }
+
+  /* Preserve the NDT4 grid through Drupal Views and field wrappers. */
+  .grid > .views-row,
+  .grid > .field__item { display: contents; }
+
+  .messages { margin-block-end: var(--grid-gap); }
+
+  /* R017: Science essay composition; Container Header has no centered essay
+   * option. Keep these extensions scoped to featured Article details. */
+  .kellogg-feature-essay > .page-primary,
+  .kellogg-feature-essay > .page-secondary {
+    grid-column: container;
+    max-width: min(100%, 70ch);
+    margin-inline: auto;
+  }
+
+  @media only screen and (min-width: 48em) {
+    .kellogg-feature-essay > .kellogg-feature-header:has(.page-image) {
+      grid-column: screen;
+    }
+
+    .kellogg-feature-header:has(.page-image) .page-title-wrapper {
+      grid-column: container;
+      padding-inline: 0;
+    }
+
+    .kellogg-feature-header:has(.page-image) .page-image {
+      margin-inline: 0;
+      width: 100%;
+      border-radius: 0;
+    }
+  }
+  /* R091: supplied Science Academics download, site CSS .pb--landing-banners.
+   * Scoped to this People banner; global NDT4 Default Banner rules stay intact. */
+  @media only screen {
+    .kellogg-people-landing-banner { padding-block: 4rem; }
+    /* Same final-child spacing as Science’s .section-body wrapper. */
+    .kellogg-people-landing-banner .section-content > :last-child { margin-block-end: 0; }
+  }
+
+  @media only screen and (min-width: 48em) {
+    .kellogg-people-landing-banner { padding-block: 10rem; }
+  }
+}

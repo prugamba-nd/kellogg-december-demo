@@ -1,0 +1,16 @@
+/* NDT4 REVIEW R001: retained Drupal integration; Web Team review pending.
+ * Rationale and validation limits: NDT4-REVIEW.md at the repository root. */
+/*
+ * Replaces Drupal core's system/base align.module.css.
+ * Core's .align-left / .align-right / .align-center rules are unlayered and
+ * collide with NDT4's flex utilities of the same names (.align-center is
+ * `align-items: center` in NDT4). Scoping the editor-alignment rules to media
+ * elements keeps CKEditor image alignment working without breaking layouts.
+ */
+.text-align-left { text-align: left; }
+.text-align-right { text-align: right; }
+.text-align-center { text-align: center; }
+.text-align-justify { text-align: justify; }
+img.align-left, figure.align-left, .media.align-left, .field--type-image.align-left, .embedded-entity.align-left { float: left; }
+img.align-right, figure.align-right, .media.align-right, .field--type-image.align-right, .embedded-entity.align-right { float: right; }
+img.align-center, figure.align-center, .media.align-center, .field--type-image.align-center, .embedded-entity.align-center { display: block; margin-left: auto; margin-right: auto; }

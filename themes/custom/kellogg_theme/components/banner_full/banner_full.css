@@ -1,0 +1,6 @@
+/* NDT4 REVIEW R003: unverified local override; necessity and pattern source
+ * pending. See NDT4-REVIEW.md at the repository root before reuse or changes. */
+/* Banner (Full) — NDT4 .section--screen. */
+@layer site {
+  .section--screen .section-body { text-wrap: pretty; }
+}
